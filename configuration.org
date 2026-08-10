@@ -552,16 +552,8 @@ Yasnippet is pretty solid.
     :commands format-all-mode
     :hook (prog-mode . format-all-mode)
     :config
-    (define-format-all-formatter fixed-csharpier
-  	(:executable "csharpier")
-  	(:install "dotnet install -g csharpier")
-  	(:languages "C#")
-  	(:features)
-  	(:format (format-all--buffer-easy executable "format" "--write-stdout")))
-
     (setq-default format-all-formatters
-                  '(("C#"     (fixed-csharpier))
-  				  ("Ruby"     (rubocop)))))
+                  '(("Ruby"     (rubocop)))))
 #+end_src
 
 *** C/C++
@@ -583,6 +575,10 @@ Yasnippet is pretty solid.
 C# works pretty well with eglot and omnisharp as the backend. We also set some modes for common files on dotnet projects.
 #+BEGIN_SRC emacs-lisp
   (add-to-list 'auto-mode-alist '("\\.csproj\\'" . nxml-mode))
+  (add-hook 'csharp-ts-mode-hook (lambda ()
+  								 (setq indent-tabs-mode nil
+  									   tab-width 4
+  									   csharp-ts-mode-indent-offset 4)))
 
 #+END_SRC
 
