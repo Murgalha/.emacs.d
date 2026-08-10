@@ -253,7 +253,7 @@ Currently using PragmataPro Mono and Modus Vivendi. Possibly the most unstable p
     (let ((selected-theme (completing-read "Select theme: " (custom-available-themes))))
       (mb/disable-themes)
       (load-theme (intern selected-theme) :no-confirm)
-  	(set-face-attribute 'fringe nil
+      (set-face-attribute 'fringe nil
                           :foreground (face-foreground 'default)
                           :background (face-background 'default))))
 #+END_SRC
@@ -458,6 +458,14 @@ as possible, such as colorful output, git info and others.
   (setq backward-delete-char-untabify-method 'hungry)
   (add-hook 'before-save-hook 'delete-trailing-whitespace)
 #+END_SRC
+
+** Recipes
+#+begin_src emacs-lisp
+(use-package cook-mode
+  :vc (:url "https://github.com/cooklang/cook-mode"
+       :rev :newest
+       :branch "master"))
+#+end_src
 
 ** Programming
 *** Jump to definition
