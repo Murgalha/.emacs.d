@@ -498,16 +498,44 @@ Yasnippet is pretty solid.
   (use-package eglot
     :ensure nil
     :defer t
-    :hook ((csharp-mode . eglot-ensure)
-  		 (ruby-mode . eglot-ensure)))
+    :bind (:map eglot-mode-map
+  			  ("M-RET" . eglot-code-actions))
+    :hook (eglot-managed-mode . (lambda () (eglot-semantic-tokens-mode -1)))
+    :config
+    (setq eglot-ignored-server-capabilities '(:inlayHintProvider))
+    (add-to-list 'eglot-server-programs
+                 `(rust-mode . ("rust-analyzer" :initializationOptions
+  							  (:procMacro (:enable t)
+  										  :cargo (:buildScripts (:enable t)
+  																:features "all"))))))
 #+end_src
 
 *** Grammar
 #+BEGIN_SRC emacs-lisp
-  (use-package flycheck
-    :ensure t
+  ;;  (use-package flycheck
+  ;;    :ensure t
+  ;;    :config
+  ;;    (add-hook 'prog-mode-hook #'flycheck-mode))
+
+  (use-package treesit
+    :ensure nil
     :config
-    (add-hook 'prog-mode-hook #'flycheck-mode))
+    (setq-default treesit-language-source-alist
+    				'((c-sharp . ("https://github.com/tree-sitter/tree-sitter-c-sharp"))
+    				  (ruby      . ("https://github.com/tree-sitter/tree-sitter-ruby"))
+    				  (rust      . ("https://github.com/tree-sitter/tree-sitter-rust"))
+  				  (cooklang . ("https://github.com/cooklang/tree-sitter-cooklang"))
+  				  (kdl      . ("https://github.com/tree-sitter/tree-sitter-kdl"))
+  				(tsx . ("https://github.com/tree-sitter/tree-sitter-typescript" "master" "tsx/src"))
+  				(typescript . ("https://github.com/tree-sitter/tree-sitter-typescript" "master" "typescript/src"))
+  				(css . ("https://github.com/tree-sitter/tree-sitter-css"))
+  				(json . ("https://github.com/tree-sitter/tree-sitter-json"))))
+
+  (setq-default major-mode-remap-alist
+    			  '((csharp-mode . csharp-ts-mode)
+    				(ruby-mode . ruby-ts-mode)
+    				(rust-mode . rust-ts-mode)
+  				(cook-mode . cook-ts-mode))))
 #+END_SRC
 
 *** Autocompletion
@@ -642,6 +670,13 @@ C# works pretty well with eglot and omnisharp as the backend. We also set some m
               (lambda ()
                 (setq indent-tabs-mode nil
                       tab-width 4))))
+
+  ;;  (use-package flycheck-rust
+  ;;    :ensure t
+  ;;    :after flycheck
+  ;;    :config
+  ;;    (with-eval-after-load 'rust-mode
+  ;;  	(add-hook 'flycheck-mode-hook #'flycheck-rust-setup)))
 #+END_SRC
 
 *** Web Development
