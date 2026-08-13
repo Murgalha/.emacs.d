@@ -444,7 +444,6 @@ as possible, such as colorful output, git info and others.
     :demand
     :config
     (projectile-mode +1)
-    (projectile-global-mode)
     (define-key projectile-mode-map (kbd "C-c p") 'projectile-command-map)
     (setq projectile-completion-system 'default)
     (setq projectile-project-search-path '("~/projects/")))
