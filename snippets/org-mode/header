@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: header
+# key: header
+# --
+#+title: `(capitalize (string-join (split-string (file-name-sans-extension (buffer-name)) "-") " "))`
+#+author: `user-full-name`
+#+email: `user-mail-address`
+
+$0
